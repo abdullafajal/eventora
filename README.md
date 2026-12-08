@@ -86,19 +86,87 @@ themes and undo in the builder, audit log, soft delete, Redis caching.
 
 ## Run locally
 
-Needs only Docker.
+### Prerequisites
 
-```bash
-cp .env.example .env        # then set DJANGO_SECRET_KEY and POSTGRES_PASSWORD
-docker compose up -d --build
-docker compose exec backend python manage.py seed_demo --with-registrations
-```
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine with Compose v2), running.
+- Git.
+- Free ports: `3000` (app), `8000` (API), `8025` (email inbox).
+
+Python, Node, PostgreSQL and Redis are **not** needed on your machine; they run in containers.
+
+### Steps
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/abdullafajal/eventora.git
+   cd eventora
+   ```
+
+2. **Create the environment file**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   The defaults work for local use. To use your own secrets, edit `DJANGO_SECRET_KEY` and
+   `POSTGRES_PASSWORD` in `.env` **before** the first start (`openssl rand -base64 48` makes one).
+
+3. **Build and start**
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+   The first run downloads images and packages, so it can take several minutes. Database
+   migrations run automatically.
+
+4. **Check that everything is up**
+
+   ```bash
+   docker compose ps
+   ```
+
+   You should see `db`, `redis`, `mailpit`, `backend`, `celery` and `frontend` running.
+
+5. **Load demo data** (organization, published event, tickets and sample registrations)
+
+   ```bash
+   docker compose exec backend python manage.py seed_demo --with-registrations
+   ```
+
+6. **Open the app** and log in with `demo@eventora.local` / `Demo-pass-2027`.
 
 | What | URL |
 |---|---|
 | App | http://localhost:3000 |
+| Demo organization site | http://demo-tech-club.localhost:3000 |
+| Demo event page | http://localhost:3000/event/techfest-2027 |
 | API health | http://localhost:8000/api/v1/health/ |
 | Sent emails (Mailpit) | http://localhost:8025 |
+
+### Everyday commands
+
+| Task | Command |
+|---|---|
+| Stop (data is kept) | `docker compose down` |
+| Start again | `docker compose up -d` |
+| Follow logs | `docker compose logs -f backend celery frontend` |
+| Apply new migrations | `docker compose exec backend python manage.py migrate` |
+| Restart the email worker after code changes | `docker compose restart celery` |
+| Rebuild after dependency changes | `docker compose up -d --build -V` |
+| **Delete all local data** | `docker compose down -v` |
+
+### If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| `Cannot connect to the Docker daemon` | Start Docker Desktop and wait until it is ready. |
+| `port is already allocated` | Stop whatever uses port 3000, 8000 or 8025, then start again. |
+| Package download times out during build | Run `docker compose up -d --build` again; downloaded packages are cached. |
+| Database password error after editing `.env` | The password is fixed when the database is first created. Run `docker compose down -v` (deletes data) and start again. |
+| The first page load is slow | The development server compiles each page on first visit. |
+| Confirmation email not arriving | Check Mailpit, then `docker compose logs celery`. Local email never leaves your machine. |
 
 ### Site name and domain
 

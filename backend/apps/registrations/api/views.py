@@ -1,7 +1,7 @@
 from typing import Any
 
 from django.db.models import QuerySet
-from django.http import StreamingHttpResponse
+from django.http import HttpResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.permissions import AllowAny
@@ -11,12 +11,15 @@ from rest_framework.views import APIView
 
 from apps.accounts.api.permissions import current_user
 from apps.core.cache import cached
+from apps.core.exceptions import BusinessRuleError
 from apps.core.pagination import DefaultPagination
 from apps.events import selectors as event_selectors
 from apps.events.api.permissions import EventScopedAPIView
 from apps.events.cache import DASHBOARD_TIMEOUT, organization_scope
+from apps.events.models import Event
 from apps.registrations import selectors, services
 from apps.registrations.models import Registration
+from apps.registrations.tickets import render_ticket
 
 from .public import cached_public_payload, event_payload
 from .serializers import (
@@ -132,3 +135,20 @@ class StatsView(EventScopedAPIView):
             ],
             "over_time": selectors.registrations_over_time(self.event),
         }
+
+
+class PublicTicketView(PublicAPIView):
+    """PNG ticket. Whoever holds the unguessable registration code may download it."""
+
+    def get(self, request: Request, code: str) -> HttpResponse:
+        registration = get_object_or_404(
+            Registration.objects.select_related("event", "ticket_category"),
+            code=code,
+            event__deleted_at__isnull=True,
+        )
+        if registration.event.status == Event.Status.CANCELLED:
+            raise BusinessRuleError("This event has been cancelled.")
+        response = HttpResponse(render_ticket(registration), content_type="image/png")
+        response["Content-Disposition"] = f'attachment; filename="ticket-{code}.png"'
+        response["Cache-Control"] = "private, no-store"
+        return response

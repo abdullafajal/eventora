@@ -6,7 +6,6 @@ Every organization also gets its own site on a subdomain. All registrations are 
 
 ![Eventora home page](docs/screenshots/home.png)
 
-- **Demo video:** _add link_
 - **Live deployment:** not deployed; runs locally with Docker.
 
 ## Test account
@@ -48,6 +47,11 @@ Search, filters, full details and CSV export. (The people shown are generated sa
 |---|---|---|
 | ![Feature list](docs/screenshots/features.png) | <img src="docs/screenshots/event-page-mobile.png" alt="Event page on mobile" width="220"> | ![Login page](docs/screenshots/login.png) |
 
+### Ticket with QR code
+Shown after registration, downloadable and attached to the confirmation email.
+
+<img src="docs/screenshots/ticket.png" alt="Confirmation page with QR code ticket" width="420">
+
 ## Features
 
 **Core modules (1–9)**
@@ -61,16 +65,16 @@ Search, filters, full details and CSV export. (The people shown are generated sa
 | Form builder | Nine field types, custom options, mandatory or optional, length and number rules |
 | Tickets and capacity | Categories with quantities, event limit, registration window, live seats, automatic stop |
 | Publishing | Readable public URL, publish, unpublish, close, reopen, cancel, delete |
-| Registration | All answers saved, unique ID, confirmation page and email |
+| Registration | All answers saved, unique ID, confirmation page and email, downloadable ticket with QR code |
 | Management | Per-event stats, participant search and filters, full details, CSV export |
 
-**Bonus:** drag-and-drop builder, second layout, custom validation rules, charts, gallery and
+**Bonus:** QR code ticket (download and email attachment), drag-and-drop builder, second layout, custom validation rules, charts, gallery and
 video blocks, automated tests.
 
 **Beyond the brief:** product home page, a site per organization on its own subdomain, ready-made
 themes and undo in the builder, audit log, soft delete, Redis caching.
 
-**Skipped:** platform admin panel, QR code tickets, file-upload form fields.
+**Skipped:** platform admin panel, file-upload form fields.
 
 ## Tech stack and why
 
@@ -236,7 +240,7 @@ Base path `/api/v1/`. Errors always look like `{"detail": "...", "errors": {...}
 | Form and tickets | `events/{id}/fields/`, `events/{id}/tickets/` | Owner |
 | Participants | `events/{id}/registrations/`, `.../export/`, `events/{id}/stats/` | Owner |
 | Dashboard | `dashboard/`, `dashboard/analytics/?days=7\|30\|90` | Owner |
-| Public | `public/events/{slug}/`, `.../register/`, `public/organizations/{slug}/`, `public/registrations/{code}/` | Anyone |
+| Public | `public/events/{slug}/`, `.../register/`, `public/registrations/{code}/ticket/`, `public/organizations/{slug}/`, `public/registrations/{code}/` | Anyone |
 
 ## Database schema
 
@@ -320,6 +324,8 @@ All domain tables carry `created_at`, `updated_at` and `deleted_at` (soft delete
 ## Known issues
 
 - No password reset or email verification.
+- The ticket image uses a Latin font, so names in other scripts (for example Hindi) will not
+  render correctly on it. There is no check-in scanner; the QR code opens the confirmation page.
 - Organization profile can be edited through the API (`PATCH /api/v1/auth/me/`) but has no screen.
 - The builder saves directly to the live page (no separate draft), and leaving it through an
   in-app link does not warn about unsaved changes.

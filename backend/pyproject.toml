@@ -14,6 +14,7 @@ dependencies = [
     "whitenoise>=6.12",
     # 2.x: 3.x changed the privacy options used in config/sentry.py.
     "sentry-sdk[django,celery]>=2.40,<3",
+    "segno>=1.6",
 ]
 
 [dependency-groups]

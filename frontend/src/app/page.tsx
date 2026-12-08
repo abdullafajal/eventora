@@ -48,6 +48,7 @@ const FEATURES = [
 const ALSO = [
   "Confirmation email",
   "Unique registration ID",
+  "Downloadable QR code ticket",
   "Publish, unpublish, close or cancel",
   "One registration per email",
   "Private to your organization",

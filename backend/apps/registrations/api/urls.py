@@ -16,6 +16,11 @@ urlpatterns = [
         views.PublicConfirmationView.as_view(),
         name="public-confirmation",
     ),
+    path(
+        "public/registrations/<str:code>/ticket/",
+        views.PublicTicketView.as_view(),
+        name="public-ticket",
+    ),
     path(f"{EVENT}preview/", views.PreviewView.as_view(), name="preview"),
     path(f"{EVENT}stats/", views.StatsView.as_view(), name="stats"),
     path(f"{EVENT}registrations/", views.ParticipantListView.as_view(), name="participants"),

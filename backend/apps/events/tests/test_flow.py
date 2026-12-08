@@ -95,6 +95,8 @@ def test_registration_saves_answers_and_sends_email(
     saved = Registration.objects.get(code=response.data["code"])
     assert len(saved.answers) == 3
     assert mail.outbox[0].to == ["asha@example.com"]
+    filename, content, mimetype = mail.outbox[0].attachments[0]
+    assert (filename, mimetype) == (f"ticket-{saved.code}.png", "image/png")
 
 
 def test_no_overbooking_and_no_duplicate_email(org_api: APIClient, event: Event) -> None:
@@ -223,3 +225,21 @@ def test_field_labels_are_unique_ignoring_case(org_api: APIClient, event: Event)
     org_api.delete(detail)
     again = org_api.post(url, {"label": "Company", "field_type": "short_text"}, format="json")
     assert again.status_code == 201
+
+
+def test_ticket_download_needs_a_valid_code_and_a_live_event(
+    org_api: APIClient, event: Event
+) -> None:
+    ticket = add_ticket(org_api, event)
+    publish(org_api, event)
+    code = register(event, ticket, "a@example.com", name="A very long name " * 10).data["code"]
+    url = reverse("public-ticket", args=[code])
+
+    response = APIClient().get(url)
+    assert response.status_code == 200
+    assert response["Content-Type"] == "image/png"
+    assert response.content.startswith(b"\x89PNG")
+    assert APIClient().get(reverse("public-ticket", args=["EV-WRONG"])).status_code == 404
+
+    org_api.post(f"/api/v1/events/{event.pk}/cancel/")
+    assert APIClient().get(url).status_code == 409

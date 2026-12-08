@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Prototype A · Electric</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 24px}
+nav{display:flex;align-items:center;gap:28px;padding:22px 0;font-weight:600;font-size:15px}
+nav .logo{margin-right:auto;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.btn{display:inline-block;padding:15px 28px;font-weight:800;transition:transform .15s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.96)}
+section{padding:96px 0}h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.035em;margin-bottom:40px}
+.big{white-space:nowrap;font-weight:900;font-size:clamp(70px,13vw,190px);line-height:1;letter-spacing:-.05em;text-transform:uppercase}
+.js .r{opacity:0;translate:0 40px;transition:opacity .7s,translate .7s cubic-bezier(.2,.9,.3,1.2)}
+.js .r.in{opacity:1;translate:0}
+.switch{position:fixed;bottom:16px;left:50%;translate:-50%;display:flex;gap:4px;background:#000d;color:#fff;padding:6px;border-radius:99px;font:600 13px system-ui;z-index:9;white-space:nowrap}
+.switch a{padding:7px 14px;border-radius:99px}.switch a[aria-current]{background:#fff;color:#000}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+@media(max-width:760px){nav a:not(.btn):not(.logo){display:none}section{padding:64px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .r{opacity:1;translate:0}}
+
+:root{--bg:#12072b;--ink:#f4f0ff;--a:#d4ff3f;--b:#7b3cff;--c:#ff4fd8;--font:'Avenir Next',system-ui,sans-serif}
+.btn{border-radius:99px;background:var(--a);color:#12072b}.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px #ffffff40}
+.hero{position:relative;padding:50px 0 90px}.hero h1{font-size:clamp(52px,9.5vw,138px);line-height:.92;letter-spacing:-.055em;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--a)}.hero p{max-width:480px;margin:28px 0;font-size:19px;color:#cfc4f5}
+.orb{position:absolute;right:-90px;top:30px;width:430px;height:430px;border-radius:50%;background:conic-gradient(from 0deg,var(--b),var(--c),var(--a),var(--b));filter:saturate(1.2);z-index:-1;-webkit-mask:radial-gradient(circle,transparent 34%,#000 35%);mask:radial-gradient(circle,transparent 34%,#000 35%)}
+.ticket{position:absolute;right:40px;bottom:60px;rotate:-7deg;background:var(--a);color:#12072b;border-radius:22px;padding:24px 30px;width:300px;box-shadow:0 30px 60px #0008}
+.ticket b{display:block;font-size:30px;line-height:1.05}.ticket small{display:block;border-top:2px dashed #12072b66;margin-top:18px;padding-top:12px;font-weight:700}
+.band{rotate:-3deg;background:var(--a);color:#12072b;padding:12px 0;margin:0 -40px}.band2{rotate:2deg;background:var(--c);margin-top:-24px}
+.band .big{font-size:clamp(44px,7vw,92px)}
+.row{display:grid;grid-template-columns:140px 1fr 1.2fr;gap:24px;padding:34px 0;border-top:2px solid #ffffff1f;transition:background .2s,padding .2s}
+.row:hover{background:var(--b);padding-inline:22px}.row b{font-size:44px;color:var(--a)}.row h3{font-size:30px;letter-spacing:-.02em}.row p{color:#cfc4f5}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border-radius:30px;padding:34px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;transition:rotate .2s}
+.card:hover{rotate:-2deg}.card h3{font-size:34px;line-height:1.1}.card:nth-child(1){background:var(--b)}.card:nth-child(2){background:var(--c);color:#12072b}.card:nth-child(3){background:var(--a);color:#12072b}
+.cta{background:var(--b);border-radius:44px;padding:90px 30px;text-align:center}
+@media(max-width:760px){.orb{opacity:.45;width:300px;height:300px}.ticket{position:static;margin-top:36px}.row,.cards{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap"><nav><a class="logo" href="#">eventora.com</a><a href="#how">How it works</a><a href="#who">Who it is for</a><a href="#">Log in</a><a class="btn" href="#start">Get started</a></nav>
+<header class="hero"><div class="orb" data-spin="0.15"></div>
+<h1 class="r">Fill every<br>seat. <em>Fast.</em></h1>
+<p class="r">Launch an event page on your own subdomain, collect free registrations and know exactly who is coming.</p>
+<a class="btn" href="#start">Create your organization</a> <a class="btn ghost" href="#how">See how</a>
+<div class="ticket r"><b>TechFest<br>2027</b>Main Auditorium<small>General · Free · 320 seats</small></div></header></div>
+<div><div class="band"><div class="big" data-slide="0.35">Register · Free · Publish · Share · Register · Free · Publish</div></div>
+<div class="band band2"><div class="big" data-slide="-0.25" style="margin-left:-900px">Pages · Forms · Tickets · Dashboard · Pages · Forms · Tickets · Dashboard</div></div></div>
+<section id="how"><div class="wrap"><h2 class="r">Four moves to a full house</h2><div class="row r"><b>01</b><h3>Build your page</h3><p>Templates, colours, schedule, speakers and sponsors. No code.</p></div><div class="row r"><b>02</b><h3>Ask what you need</h3><p>A custom form with nine field types and your own options.</p></div><div class="row r"><b>03</b><h3>Limit the seats</h3><p>Ticket categories, quantities and dates. Never overbook.</p></div><div class="row r"><b>04</b><h3>Run the day</h3><p>Search participants, open every answer, export to CSV.</p></div></div></section>
+<section id="who"><div class="wrap"><h2 class="r">Made for people<br>who gather people</h2><div class="cards"><div class="card r"><h3>Colleges</h3><p>Fests, hackathons, workshops</p></div><div class="card r"><h3>Companies</h3><p>Meetups, launches, trainings</p></div><div class="card r"><h3>Communities</h3><p>Conferences, culture, sports</p></div></div></div></section>
+<section id="start"><div class="wrap"><div class="cta r"><h2>Your stage is ready.</h2><a class="btn" href="#">Start free</a></div></div></section>
+<div class="switch"><a href="a-electric.html" aria-current=page>A · Electric</a><a href="b-sunburst.html">B · Sunburst</a><a href="c-editorial.html">C · Editorial</a></div>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.r').forEach((el,i)=>{el.style.transitionDelay=(i%3*90)+'ms';io.observe(el)});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function slide(){if(calm)return;document.querySelectorAll('[data-slide]').forEach(el=>{
+  const y=el.parentElement.getBoundingClientRect().top-innerHeight;el.style.transform=`translateX(${y*+el.dataset.slide}px)`});
+  document.querySelectorAll('[data-spin]').forEach(el=>el.style.rotate=(scrollY*+el.dataset.spin)+'deg')}
+addEventListener('scroll',slide,{passive:true});slide();
+</script>
+</body></html>

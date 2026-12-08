@@ -1,0 +1,58 @@
+[project]
+name = "eventora-backend"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=6.1,<6.2",
+    "djangorestframework>=3.18",
+    "djangorestframework-simplejwt>=5.5",
+    "django-filter>=26",
+    "psycopg[binary]>=3.3",
+    "celery[redis]>=5.7",
+    "pillow>=13",
+    "gunicorn>=27",
+    "whitenoise>=6.12",
+    # 2.x: 3.x changed the privacy options used in config/sentry.py.
+    "sentry-sdk[django,celery]>=2.40,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "pytest-django>=4.14",
+    "ruff>=0.17",
+    "mypy>=1.18",
+    "django-stubs[compatible-mypy]>=5.2",
+    "djangorestframework-stubs[compatible-mypy]>=3.16",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+# --ds wins over the DJANGO_SETTINGS_MODULE that Docker Compose sets for the dev server.
+addopts = "--ds=config.settings.test --reuse-db"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DJ"]
+
+[tool.mypy]
+python_version = "3.13"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+exclude = ["migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["rest_framework_simplejwt.*", "django_filters.*", "celery.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
